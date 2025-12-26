@@ -1,0 +1,7 @@
+flask
+chromadb
+google-generativeai
+python-dotenv
+pymupdf
+werkzeug
+numpy

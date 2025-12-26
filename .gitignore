@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+*.egg-info/
+.pytest_cache/
+
+# Environment Variables
+.env
+
+# Project Data
+db/
+uploads/
+
+# IDE
+.vscode/
+.idea/

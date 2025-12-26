@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Self-Improving RAG System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-brain"></i>
+                <span>CogniVault</span>
+            </div>
+
+            <div class="upload-section">
+                <h3>Knowledge Base</h3>
+                <div class="upload-box" id="drop-zone">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <p>Drag & Drop PDF here</p>
+                    <input type="file" id="file-input" accept=".pdf" hidden>
+                    <button class="btn-secondary" onclick="document.getElementById('file-input').click()">Browse
+                        Files</button>
+                </div>
+                <div id="upload-status" class="status-msg"></div>
+            </div>
+
+            <div class="info-section">
+                <h3>System Status</h3>
+                <div class="status-item">
+                    <span class="dot online"></span>
+                    <span>RAG Engine: <strong>Active</strong></span>
+                </div>
+                <div class="status-item">
+                    <span class="dot learning"></span>
+                    <span>Self-Improvement: <strong>Enabled</strong></span>
+                </div>
+
+                <div class="suggestion-box">
+                    <h3>Actions</h3>
+                    <button id="clear-btn" class="btn-secondary" style="width: 100%">
+                        <i class="fa-solid fa-trash"></i> Clear Chat
+                    </button>
+                    <button id="reset-btn" class="btn-secondary"
+                        style="width: 100%; margin-top: 10px; border-color: #ff6b6b; color: #ff6b6b;">
+                        <i class="fa-solid fa-triangle-exclamation"></i> Reset Knowledge Base
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-area">
+            <header class="chat-header">
+                <h2>Ask anything</h2>
+                <div class="header-actions">
+                    <button class="icon-btn" title="Settings"><i class="fa-solid fa-gear"></i></button>
+                </div>
+            </header>
+
+            <div class="messages-container" id="messages">
+                <!-- Welcome Message -->
+                <div class="message bot-message">
+                    <div class="avatar"><i class="fa-solid fa-robot"></i></div>
+                    <div class="content">
+                        <p>Hello! I am your Self-Improving RAG Assistant. I learn from your feedback. Upload a document
+                            to get started or ask me a question.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-area">
+                <div class="input-wrapper">
+                    <textarea id="user-input" placeholder="Type your question here..." rows="1"></textarea>
+                    <button id="send-btn"><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+                <p class="disclaimer">AI can make mistakes. Please verify important information.</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Feedback Modal -->
+    <div id="feedback-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3>Provide Correction</h3>
+            <p>Help the system learn. Provide the correct answer for the query:</p>
+            <blockquote id="modal-query"></blockquote>
+            <textarea id="correction-input" placeholder="Type the correct information here..."></textarea>
+            <button id="submit-correction" class="btn-primary">Submit Correction</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+
+</html>
