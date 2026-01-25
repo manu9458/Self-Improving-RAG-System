@@ -53,7 +53,8 @@ body {
     color: var(--primary-color);
 }
 
-.upload-section h3, .info-section h3 {
+.upload-section h3,
+.info-section h3 {
     font-size: 0.875rem;
     text-transform: uppercase;
     color: var(--text-secondary);
@@ -117,8 +118,15 @@ body {
     border-radius: 50%;
 }
 
-.dot.online { background-color: var(--success-color); box-shadow: 0 0 8px var(--success-color); }
-.dot.learning { background-color: #f59e0b; box-shadow: 0 0 8px #f59e0b; }
+.dot.online {
+    background-color: var(--success-color);
+    box-shadow: 0 0 8px var(--success-color);
+}
+
+.dot.learning {
+    background-color: #f59e0b;
+    box-shadow: 0 0 8px #f59e0b;
+}
 
 /* Chat Area */
 .chat-area {
@@ -197,12 +205,12 @@ body {
 .sources-list {
     margin-top: 1rem;
     padding-top: 1rem;
-    border-top: 1px solid rgba(255,255,255,0.1);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
     font-size: 0.85rem;
 }
 
 .source-item {
-    background-color: rgba(0,0,0,0.2);
+    background-color: rgba(0, 0, 0, 0.2);
     padding: 0.5rem;
     margin-bottom: 0.5rem;
     border-radius: 0.5rem;
@@ -281,12 +289,7 @@ textarea {
     background-color: var(--primary-hover);
 }
 
-.disclaimer {
-    text-align: center;
-    font-size: 0.75rem;
-    color: var(--text-secondary);
-    margin-top: 0.75rem;
-}
+
 
 /* Modal */
 .modal {
@@ -295,7 +298,7 @@ textarea {
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0,0,0,0.7);
+    background-color: rgba(0, 0, 0, 0.7);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -347,6 +350,13 @@ textarea {
 }
 
 @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
